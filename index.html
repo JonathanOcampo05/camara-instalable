@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="InspecciónPWA">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Inspección Visual PWA</title>
+</head>
+<body>
+  <main>
+    <h1>Inspección Visual</h1>
+    <p class="sub">Captura de evidencia con acceso consciente a la cámara.</p>
+
+    <button id="btn-instalar" class="secundario" type="button" hidden>Instalar App</button>
+
+    <aside id="instrucciones-ios" class="tarjeta aviso" hidden>
+      <strong>Instalar en iPhone</strong>
+      <p>Pulsa el icono <b>Compartir</b> y selecciona <b>"Agregar a inicio"</b>.</p>
+    </aside>
+
+    <button id="btn-preparar-camara" class="primario" type="button">Solicitar acceso a cámara</button>
+
+    <section id="aviso-permiso" class="tarjeta" hidden>
+      <h2>¿Por qué necesitamos tu cámara?</h2>
+      <p>Esta aplicación requiere acceso a tu cámara únicamente para mostrar una vista previa local en pantalla. Ninguna imagen se envía a servidores externos.</p>
+      <p>Se encenderá la cámara trasera por defecto y podrás cambiar a la frontal. Después, tu navegador te pedirá confirmación.</p>
+      <button id="btn-confirmar-permiso" class="primario" type="button">Aceptar y encender cámara</button>
+    </section>
+
+    <p id="mensaje-estado" class="estado" role="status">Cámara apagada.</p>
+
+    <div class="visor">
+      <video id="visor-camara" autoplay playsinline muted></video>
+    </div>
+
+    <div class="fila">
+      <button id="btn-alternar-camara" class="secundario" type="button" disabled>Cambiar cámara</button>
+      <button id="btn-apagar-camara" class="secundario" type="button" disabled>Apagar cámara</button>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
